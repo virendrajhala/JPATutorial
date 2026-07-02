@@ -1,6 +1,7 @@
 package com.learning.jpaTutorial.jpaTut.repositories;
 
 import com.learning.jpaTutorial.jpaTut.entities.ProductEntity;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -39,4 +40,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity,Long> {
     @Query("select p.title,p.price from ProductEntity p where p.title=:title and p.price=:price")
     Optional<String> findTitleByTitleAndPriceCustomQuery(String title, BigDecimal price);
 
+
+    List<ProductEntity> findByOrderByPrice();
+
+    List<ProductEntity> findBy(Sort sort);
 }
